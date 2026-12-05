@@ -33,7 +33,7 @@ Pages below `m_best - DP` contribute through their mean, chunks below
 ```
 Build+index: 5032.1 ms (D=128, N=1048576, sigma=0.100, beta=2.00)
 Brute force FP32: 316.9 ms  max=11.60703 arg=123643 (needle=123456) F=-14.30179 E=-11.53011 S=5.54336
-XPv4: 2.5 ms | hits=1/1 (arg=123643) | cos=1.000000 | dF=0.000000 dE=0.000000 dS=0.000000 | chunks 256/65536 (0.391%)
+XPv4: 2.5 ms | hits=1/1 (arg=123643) | cos=1.000000 | dF=0.000000 dE=0.000000 dS=0.000000 | chunks 16/65536 (0.024%)
 Bound check (UB >= true max): 0 violations over 69632 blocks
 exit 0
 ```
@@ -44,7 +44,7 @@ exit 0
 - **Thermodynamics**: `F`, `<E>` and `S` agree with the brute-force softmax to
   6 decimals.
 - **Bound safety**: 0 violations over 4,096 pages + 65,536 chunks.
-- **Pruning**: 0.391% of chunks opened.
+- **Pruning**: 0.024% of chunks opened (16 chunks).
 
 ## Honest limits
 

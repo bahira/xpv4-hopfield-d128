@@ -144,7 +144,7 @@ int main(void) {
                 continue;
             }
             for (uint32_t i = 0; i < CHUNK; i++) {
-                uint32_t t = g * CHUNK + i; float s = exact_score(t); ck++; if (s > l0max) { l0max = s; l0arg = t; }
+                uint32_t t = g * CHUNK + i; float s = exact_score(t); if (i == 0) ck++; if (s > l0max) { l0max = s; l0arg = t; }
                 double w = exp((double)beta * (double)(s - m_best)); sum += w; esum += w * (double)(-s);
                 const float *k = K + (size_t)t * D; for (int d = 0; d < D; d++) acc[d] += w * (double)k[d];
             }
